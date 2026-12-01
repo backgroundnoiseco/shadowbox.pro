@@ -49,15 +49,15 @@
   .brand img { display: block; width: 32px; height: 32px; border-radius: 22.5%; box-shadow: 0 0 0 1px var(--rule); filter: brightness(.7); }
   .brand .wm { --wm: 30px; font-family: "Distortion", serif; font-size: var(--wm); letter-spacing: .01em; line-height: 1;
                white-space: nowrap; -webkit-text-stroke: .4px currentColor; -webkit-font-smoothing: antialiased; }
-  /* PRO is a superscript badge, as the hero's (which says how it is seated); the word's .4px stroke lifts the x's top
-     .2px, and the box with it; the box is as tall as the stroked x (13.125px + .4, 9.625 + .4 on a phone), and its
-     negative top margin, its own height, keeps it out of the line's height */
-  .brand .pro { display: inline-block; overflow: hidden; vertical-align: calc(var(--wm) * .4375 + .2px); margin: -13.5px 0 0 7.25px;
-                font: 500 7px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--dim);
-                padding: 2.25px 3.5px 2.25px 5px; border: 1px solid var(--box); -webkit-text-stroke: 0; }
+  /* PRO is a badge beside the x, as the hero's (which says how it is seated): the x's height and .02em more each way;
+     the word's .4px stroke grows the x by .2px each way, so the box is .4px taller again and set .2px lower */
+  .brand .pro { display: inline-block; overflow: hidden; vertical-align: calc(var(--wm) * -.02 - .2px);
+                height: calc(var(--wm) * .4775 + .4px); font: 500 7px var(--mono); line-height: calc(var(--wm) * .4775 - 1.6px);
+                letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-left: 7.25px; padding: 0 3.5px 0 5px;
+                border: 1px solid var(--box); -webkit-text-stroke: 0; }
   @media (max-width: 420px) {
     .brand { gap: 9px; } .brand img { width: 26px; height: 26px; } .brand .wm { --wm: 22px; }
-    .brand .pro { font-size: 6px; margin: -10px 0 0 5.5px; padding: 1px 2.5px 1px 4px; }
+    .brand .pro { font-size: 6px; margin-left: 5.5px; padding: 0 2.5px 0 4px; }
   }
   @media (max-width: 359px) { .brand .pro { display: none; } header .nav { gap: 20px; } }   /* the hero carries PRO; bgnoise.co's nav gap */
   /* the header's links, as bgnoise.co's: Contact fans out Instagram and the email (a tap copies it), then Wiki */
@@ -134,14 +134,14 @@
   h1 { --wm: clamp(54px, 8vw, 104px); font-family: "Distortion", serif; font-weight: 400; font-size: var(--wm); line-height: .82;
         letter-spacing: -.015em; margin: 0 0 22px; white-space: nowrap; color: var(--ink); -webkit-font-smoothing: antialiased; }
   /* a Mac draws the wordmark unthickened, as a phone does, so its letters stand at their outline's size (thickened, the
-     x stood about half a pixel taller than its outline); PRO is a superscript badge: the nav's mono in a thin outlined
-     box, its bottom edge flush on the top of the x: an inline-block whose overflow makes its bottom edge its baseline,
-     raised by the x's height in the font (.4375em, 448 of its 1024 units); the negative top margin, the box's height,
-     keeps it out of the line's height; the .26em clears the x's ink by .107em */
+     x stood about half a pixel taller than its outline); PRO is a badge beside the x: the nav's mono in a thin outlined
+     box, a little taller than the x and centred on it: an inline-block whose overflow makes its bottom edge its
+     baseline, set .02em below the word's own, and .4775em tall, the x's height in the font (.4375em, 448 of its 1024
+     units) and .02em more each way; PRO centred in it at .2em; the .26em clears the x's ink by .107em */
   h1 .w { margin-right: .26em; }
-  h1 .acc { --pf: max(9px, var(--wm) * .145); display: inline-block; overflow: hidden; vertical-align: calc(var(--wm) * .4375);
-            margin-top: calc(-2.06 * var(--pf) - 2px); font: 500 var(--pf)/1 var(--mono); letter-spacing: .22em;
-            text-transform: uppercase; color: var(--dim); padding: .53em .45em .53em .67em; border: 1px solid var(--box); }
+  h1 .acc { display: inline-block; overflow: hidden; vertical-align: calc(var(--wm) * -.02); height: calc(var(--wm) * .4775);
+            font: 500 max(8px, var(--wm) * .2) var(--mono); line-height: calc(var(--wm) * .4775 - 2px); letter-spacing: .22em;
+            text-transform: uppercase; color: var(--dim); padding: 0 .45em 0 .67em; border: 1px solid var(--box); }
   .tag { font-family: var(--ui); font-size: 18px; line-height: 1.2; letter-spacing: normal; text-wrap: balance;
          padding-top: 18px; border-top: 1px solid var(--rule);
          margin: 0 0 20px; color: var(--ink); font-weight: 400; display: flex; flex-direction: column; align-items: flex-start;

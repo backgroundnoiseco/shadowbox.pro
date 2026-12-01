@@ -7,12 +7,12 @@ at https://shadowbox.pro (the `CNAME` file). Plain HTML and CSS, no build step: 
 - `index.html`: the landing page, one screen in bgnoise.co's style (its tokens, JetBrains Mono and the Distortion
   wordmark, the ringed frame with grain), its other words in the first
   placeholder's system sans (SF Pro on Apple devices) at the placeholder's sizes:
-  "shadowbox" with PRO as a small badge raised like a superscript, its bottom edge on the top of the x (the nav's
-  mono in a thin outlined box), a line on the app with "Coming soon" in an inverted box under it (grey with black
-  words), and a phone that turns slowly in 3D, a wireframe slab (outlines on its front,
-  back and long sides, joined at the corners) with the screenshot on both faces. It holds still at an angle for
-  visitors who prefer reduced motion. On a phone the turning phone sits above the words, which rest at the window's
-  foot, the line about the app a step smaller with the "Coming soon" box beside it, a size smaller.
+  "shadowbox" with PRO as a badge beside it, a little taller than the x and centred on it (the nav's mono in a
+  thin outlined box), a line on the app with "Coming soon" in an inverted box under it (grey with black words),
+  and a phone that turns slowly in 3D, a wireframe slab (outlines on its front, back and long sides, joined at the
+  corners) with the screenshot on both faces. It holds still at an angle for visitors who prefer reduced motion. On
+  a phone the turning phone sits above the words, which rest at the window's foot, the line about the app a step
+  smaller with the "Coming soon" box beside it, a size smaller.
   Its footer is bgnoise.co's: "© 2026", the "BGNoiseCo." wordmark, and a link to bgnoise.co where the studio's has
   "Top".
   One subtle rule divides the name from the line about the app.
