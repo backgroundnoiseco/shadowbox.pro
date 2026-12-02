@@ -28,9 +28,12 @@ at https://shadowbox.pro (the `CNAME` file). Plain HTML and CSS, no build step: 
   `python3 WikiSite/build_wiki.py --public --out ../shadowbox.pro/wiki/index.html`, then its footer link relabelled
   from "Background Noise Co." to "shadowbox.pro" (on this site "/" is the landing page).
 - `404.html`: the page GitHub Pages serves for a missing path, in the same style.
-- `images/`: the phone's screen (`phone-screen.webp`) and the share card (`og.png`). `favicon.png` and
-  `apple-touch-icon.png` at the root are the app's icon.
+- `images/`: the share card (`og.png`, a 1200 × 630 render of the page with reduced motion; redo it when the page
+  changes). `favicon.png` and `apple-touch-icon.png` at the root are the app's icon.
+- `images/screens/`: the app's screenshots as the site shows them. Only finished pictures go here, since a push
+  publishes them; their full-size originals live in the app repo's `docs/screenshots/`. `phone-screen.webp` is the
+  turning phone's screen: `IMG_4331.PNG` (2026-12-01, an iPhone 17 Pro's 1206 × 2622 capture), converted from
+  Display P3 to sRGB, scaled to 600 × 1304 and saved as WebP at quality 88.
 
-The screenshot is a placeholder (2026-11-30): a piece rolled with the Shape gen's dice on the iPhone 18 Pro
-simulator. Replace it with finished artwork before launch. The privacy and support pages join this site at launch
-(the wiki's Privacy page links to bgnoise.co/shadowbox/privacy/, which is not live yet).
+The privacy and support pages join this site at launch (the wiki's Privacy page links to
+bgnoise.co/shadowbox/privacy/, which is not live yet).
