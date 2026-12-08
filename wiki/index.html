@@ -59,8 +59,9 @@ a.bar-label:hover{color:var(--ink)}
 .index h2,.eyebrow{margin:0;font-size:10px;line-height:1.4;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* A section's pages hang off a grey hairline down from its head (2026-12-07, the user: "in the sidebar, add a grey
    hairline going down from the section headers"): the line sits under the head's first letter, and the pages step in
-   past it, a link's lit ground starting clear of it. */
-.index ul{list-style:none;margin:0 0 0 3px;padding:0 0 0 10px;border-left:1px solid var(--faint);display:flex;flex-direction:column;gap:1px}
+   past it, a link's lit ground starting clear of it. Half a pixel wide (the user, the same day: "make the sidebar lines
+   thinner"): one device pixel on a 2x screen, where 1px drew two; a 1x screen still draws one. */
+.index ul{list-style:none;margin:0 0 0 3px;padding:0 0 0 10px;border-left:.5px solid var(--faint);display:flex;flex-direction:column;gap:1px}
 .index a{display:block;padding:5px 8px;margin-inline:-8px;border-radius:2px;color:var(--text);text-decoration:none;font-size:13px;line-height:1.4}
 .index a:hover{background:var(--surface-dim);color:var(--ink)}
 .index a[aria-current="page"]{background:var(--surface);color:var(--bright)}
