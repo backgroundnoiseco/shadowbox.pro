@@ -23,7 +23,7 @@ at https://shadowbox.pro (the `CNAME` file). Plain HTML and CSS, no build step: 
   The header carries the app's icon and "shadowbox" with the PRO badge (linking home; the badge steps aside under
   360px), then
   Contact (bgnoise.co's fan of Instagram and the email, decoded by the page's script, a tap copying it; it drops
-  below the header up to 720px wide) and Wiki.
+  below the header up to 764px wide) and Wiki.
 - `wiki/index.html`: the app's guide, built from the app repo with
   `python3 WikiSite/build_wiki.py --public --out ../shadowbox.pro/wiki/index.html`, then its footer link relabelled
   from "Background Noise Co." to "shadowbox.pro" (on this site "/" is the landing page).
