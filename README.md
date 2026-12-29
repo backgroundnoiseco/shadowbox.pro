@@ -13,8 +13,11 @@ at https://shadowbox.pro (the `CNAME` file). Plain HTML and CSS, no build step: 
   corners) with the screenshot on both faces. It holds still at an angle for visitors who prefer reduced motion. On
   a phone the turning phone sits above the words, which rest at the window's foot, the line about the app a step
   smaller with the "Coming soon" box beside it, a size smaller.
-  Its footer is bgnoise.co's: "© 2026", the "BGNoiseCo." wordmark, and a link to bgnoise.co where the studio's has
-  "Top".
+  Its footer is bgnoise.co's: "© 2026", the "BGNoiseCo." wordmark, and "Studio" where the studio's has "Top".
+  The wordmark and "Studio" open the studio drawer: Background Noise Co.'s few facts (what it is, established,
+  located, its apps, the email, Instagram) slide up from the window's foot, in the site's greys, over the page,
+  which dims. Either button, Escape or a tap on the page closes it. `/#studio` arrives with it open, for bgnoise.co to
+  point at.
   One subtle rule divides the name from the line about the app.
   Around the frame are the app's closed drawers: the header and footer are the top and bottom faces, a band as wide
   as they are tall is each side face, and lines in the app's surfaceDim grey mark the window's edge and the four

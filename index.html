@@ -183,13 +183,48 @@
                 text-transform: uppercase; color: var(--muted); }
   footer .wm { font-family: "Distortion", serif; font-size: 18px; letter-spacing: .02em; color: var(--ink); text-transform: none;
                -webkit-text-stroke: .4px currentColor; }
-  footer a { color: inherit; text-decoration: none; }
-  footer a:hover, footer a:focus-visible { color: var(--ink); }
-  /* three columns, the wordmark centred on the page whatever the ends' widths; a phone's link is the short word */
+  /* three columns, the wordmark centred on the page whatever the ends' widths */
   footer.band { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; }
   footer.band > :first-child { justify-self: start; } footer.band > :last-child { justify-self: end; }
-  footer .short { display: none; }
-  @media (max-width: 565px) { footer .full { display: none; } footer .short { display: inline; } }
+
+  /* THE STUDIO DRAWER: the bottom drawer, open. Background Noise Co.'s few facts slide up from the window's foot over the
+     page, which dims and lifts a little; the footer's wordmark and its right end open and close it, as do Escape and a
+     tap on the page. /#studio arrives with it open (bgnoise.co can point there). Its colors are the site's greys only */
+  .studio { position: absolute; z-index: 3; left: var(--b); right: var(--b); bottom: var(--dt); max-height: calc(100% - 2 * var(--dt));
+            overflow-y: auto; background: #131313; border-top: 1px solid #2a2a2a; padding: 46px clamp(28px, 4vw, 52px) 40px;
+            display: flex; align-items: flex-start; gap: clamp(40px, 6vw, 88px); outline: none;
+            transform: translateY(calc(100% + var(--dt))); visibility: hidden;
+            transition: transform .42s cubic-bezier(.2, .75, .2, 1), visibility 0s .42s; }
+  .studio::before { content: ""; position: absolute; top: 13px; left: 50%; width: 44px; height: 3px; margin-left: -22px; background: #3a3a3a; }
+  .frame[data-studio="open"] .studio { transform: none; visibility: visible; transition-delay: 0s; }
+  .hero, .stage { transition: opacity .42s ease, transform .42s cubic-bezier(.2, .75, .2, 1); }
+  .frame[data-studio="open"] .hero, .frame[data-studio="open"] .stage { opacity: .28; transform: translateY(-64px); }
+  .studio h2 { flex: none; margin: 0; font: 400 clamp(46px, 4.6vw, 60px)/.82 "Distortion", serif; letter-spacing: -.015em; padding-right: .15em;
+               white-space: nowrap; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .studio h2 span { display: block; color: var(--dim); } .studio h2 i { font-style: normal; color: var(--muted); }
+  .studio dl { flex: 1; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+  .studio dt { font: 10px/1.6 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .studio dd { margin: 0; font-size: 16px; line-height: 1.4; color: var(--ink); text-wrap: balance; }
+  .studio dd a, .studio .email { color: var(--ink); text-decoration: none; transition: color .15s ease; }
+  .studio dd a:hover, .studio .email:hover { color: var(--dim); }
+  .studio .ig { display: inline-block; vertical-align: top; padding: 10px; margin: -9px -10px -10px -12px; }   /* the logo alone, with room for a thumb; its outline stands under the label */
+  .studio .ig svg { display: block; width: 20px; height: 20px; }
+  .studio .email { font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: copy; }
+  .studio .email[data-copied="true"] { color: var(--dim); cursor: default; }
+  footer button { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  footer button.wm { font-family: "Distortion", serif; font-size: 18px; letter-spacing: .02em; line-height: 1.6; color: var(--ink); text-transform: none; }
+  footer button:hover, footer button:focus-visible { color: var(--ink); }
+  footer .shut { display: none; }
+  footer[data-studio="open"] .open { display: none; } footer[data-studio="open"] .shut { display: inline; }
+  @media (max-width: 1000px) { .studio { flex-direction: column; gap: 26px; } .studio h2 span { display: inline; } .studio dl { width: 100%; flex: none; } }
+  @media (max-width: 720px) {
+    .studio { padding: 38px 20px 24px; gap: 22px; }
+    .studio h2 { font-size: clamp(28px, calc((100vw - 72px) / 8.6), 46px); }
+    .studio dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; } .studio .wide { grid-column: 1 / -1; }
+    .studio dd { font-size: clamp(13.5px, 4.3vw, 15px); }   /* the email fits half of a 320px phone */
+  }
+  @media (max-width: 760px) { .frame[data-studio="open"] .hero, .frame[data-studio="open"] .stage { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .studio, .hero, .stage { transition-duration: .01ms; transition-delay: 0s; } }
 
   /* narrow screens: the phone over the words, finer rings */
   @media (max-width: 760px) {
@@ -277,11 +312,22 @@
       <span class="ring front"></span>
     </div>
   </figure>
+  <section class="studio" id="studio-drawer" aria-label="Background Noise Co." tabindex="-1">
+    <h2>Background <span>Noise <i>Co.</i></span></h2>
+    <dl>
+      <div class="wide"><dt>Studio</dt><dd>Small studio designing creative tools.</dd></div>
+      <div><dt>Established</dt><dd>2025</dd></div>
+      <div><dt>Located</dt><dd>NC, USA</dd></div>
+      <div><dt>Apps</dt><dd><a href="/" data-studio-close>Shadowbox Pro</a><br><a href="https://apps.apple.com/app/unicorn-porcupine/id6760215589" target="_blank" rel="noopener">Unicorn Porcupine</a></dd></div>
+      <div><dt>Contact</dt><dd><button type="button" class="email" data-a="aGVsbG8=" data-b="Ymdub2lzZS5jbw==" aria-live="polite"></button></dd></div>
+      <div class="wide"><dt>Social</dt><dd><a class="ig" href="https://instagram.com/bgnoiseco" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg></a></dd></div>
+    </dl>
+  </section>
 </main>
 <footer class="band">
   <span>© 2026</span>
-  <span class="wm" aria-label="Background Noise Co.">BGNoiseCo.</span>
-  <a href="https://bgnoise.co/"><span class="full">↗ bgnoise.co</span><span class="short">↗ Studio</span></a>
+  <button type="button" class="wm" data-studio-toggle aria-controls="studio-drawer" aria-expanded="false" aria-label="Background Noise Co.">BGNoiseCo.</button>
+  <button type="button" data-studio-toggle aria-controls="studio-drawer" aria-expanded="false"><span class="open">↑ Studio</span><span class="shut">× Close</span></button>
 </footer>
 <div class="chrome" aria-hidden="true">
   <span class="side sl"></span><span class="side sr"></span><span class="et"></span><span class="eb"></span><span class="dtb"></span><span class="dbb"></span>
@@ -332,6 +378,31 @@
   btn.addEventListener('click', function (e) { e.stopPropagation(); setFan(nav.dataset.open !== 'true'); });
   document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setFan(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.dataset.open === 'true') { setFan(false); btn.focus(); } });
+})();
+/* the studio drawer: the footer's two buttons open and close it, as do Escape and a tap on the page behind it; the
+   address says so (#studio), so a link can arrive with it open. No element has the id "studio": the browser would
+   scroll the frame to it. */
+(function () {
+  var frame = document.querySelector('.frame'), foot = document.querySelector('footer'), drawer = document.getElementById('studio-drawer');
+  var toggles = document.querySelectorAll('[data-studio-toggle]'), from = null;
+  function isOpen() { return frame.dataset.studio === 'open'; }
+  function set(open, by) {
+    if (open === isOpen()) return;
+    if (open) { frame.dataset.studio = foot.dataset.studio = 'open'; } else { delete frame.dataset.studio; delete foot.dataset.studio; }
+    toggles.forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+    if (open !== (location.hash === '#studio')) history.replaceState(null, '', open ? '#studio' : location.pathname + location.search);
+    if (open) {
+      from = by || null;
+      if (by) drawer.focus({ preventScroll: true });
+      if (document.documentElement.scrollHeight > innerHeight) scrollTo(0, document.documentElement.scrollHeight);   /* a window too short for the page: its foot, where the drawer is */
+    } else if (from && drawer.contains(document.activeElement)) { from.focus({ preventScroll: true }); }
+  }
+  toggles.forEach(function (b) { b.addEventListener('click', function () { set(!isOpen(), b); }); });
+  drawer.querySelector('[data-studio-close]').addEventListener('click', function (e) { e.preventDefault(); set(false); });   /* Shadowbox Pro is the page behind */
+  frame.addEventListener('click', function (e) { if (isOpen() && !drawer.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  addEventListener('hashchange', function () { set(location.hash === '#studio'); });
+  if (location.hash === '#studio') set(true);
 })();
 </script>
 </body>

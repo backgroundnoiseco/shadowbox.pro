@@ -158,11 +158,9 @@
                -webkit-text-stroke: .4px currentColor; }
   footer a { color: inherit; text-decoration: none; }
   footer a:hover, footer a:focus-visible { color: var(--ink); }
-  /* three columns, the wordmark centred on the page whatever the ends' widths; a phone's link is the short word */
+  /* three columns, the wordmark centred on the page whatever the ends' widths */
   footer.band { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; }
   footer.band > :first-child { justify-self: start; } footer.band > :last-child { justify-self: end; }
-  footer .short { display: none; }
-  @media (max-width: 565px) { footer .full { display: none; } footer .short { display: inline; } }
 
   /* narrow screens: the phone over the words, finer rings */
   @media (max-width: 760px) {
@@ -227,7 +225,7 @@
 <footer class="band">
   <span>© 2026</span>
   <span class="wm" aria-label="Background Noise Co.">BGNoiseCo.</span>
-  <a href="https://bgnoise.co/"><span class="full">↗ bgnoise.co</span><span class="short">↗ Studio</span></a>
+  <a href="/#studio">↑ Studio</a>
 </footer>
 <div class="chrome" aria-hidden="true">
   <span class="side sl"></span><span class="side sr"></span><span class="et"></span><span class="eb"></span><span class="dtb"></span><span class="dbb"></span>
