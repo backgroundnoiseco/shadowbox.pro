@@ -116,12 +116,14 @@
                       50% { transform: translate(9px, -14px); } 75% { transform: translate(-6px, -9px); } }
   @media (prefers-reduced-motion: reduce) { .frame::before { animation: none; } }
   .hero, .stage { position: relative; z-index: 2; }
+  /* the home page's: the clear space each side of the rule, letter to line, even as the wordmark scales */
+  .hero { --rule-gap: 32px; }
   /* the type sizes are the placeholder's: kicker 11, wordmark 104, the line 18, Coming soon 16 */
   .kicker { font: 11px/1.55 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
   h1 { font-family: "Distortion", serif; font-weight: 400; font-size: clamp(54px, 8vw, 104px); line-height: .82;
-        letter-spacing: -.015em; margin: 0 0 22px; white-space: nowrap; color: var(--ink); }
+        letter-spacing: -.015em; margin: 0 0 calc(var(--rule-gap) - .1925em); white-space: nowrap; color: var(--ink); }
   .tag { font-family: var(--ui); font-size: 18px; line-height: 1.2; letter-spacing: normal; text-wrap: balance;
-         padding-top: 18px; border-top: 1px solid var(--rule);
+         padding-top: calc(var(--rule-gap) - .215em); border-top: 1px solid var(--rule);
          margin: 0 0 20px; color: var(--ink); font-weight: 400; }
   .soon { font-size: 16px; color: var(--dim); margin: 0; }
 
@@ -170,7 +172,7 @@
     .device { --ph: clamp(220px, 42vh, 400px); }
     h1 { font-size: clamp(42px, 13vw, 64px); }
     h1 { margin-bottom: 18px; }
-    .tag { font-size: 18px; }
+    .tag { font-size: 18px; padding-top: 18px; }
   }
   @media (max-width: 760px) and (max-height: 720px) {
     .device { --ph: clamp(190px, 31vh, 300px); }

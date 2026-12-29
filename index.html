@@ -129,10 +129,13 @@
                       50% { transform: translate(9px, -14px); } 75% { transform: translate(-6px, -9px); } }
   @media (prefers-reduced-motion: reduce) { .frame::before { animation: none; } }
   .hero, .stage { position: relative; z-index: 2; }
+  /* the clear space each side of the rule, letter to line: the name's box ends .1925em under its letters and the line's
+     begins .215em over its own, so each is taken off, and the two sides stay even as the wordmark scales */
+  .hero { --rule-gap: 32px; }
   /* the type sizes are the placeholder's: kicker 11, wordmark 104, the line 18, Coming soon 16 */
   .kicker { font: 11px/1.55 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
   h1 { --wm: clamp(54px, 8vw, 104px); font-family: "Distortion", serif; font-weight: 400; font-size: var(--wm); line-height: .82;
-        letter-spacing: -.015em; margin: 0 0 22px; white-space: nowrap; color: var(--ink); -webkit-font-smoothing: antialiased; }
+        letter-spacing: -.015em; margin: 0 0 calc(var(--rule-gap) - var(--wm) * .1925); white-space: nowrap; color: var(--ink); -webkit-font-smoothing: antialiased; }
   /* a Mac draws the wordmark unthickened, as a phone does, so its letters stand at their outline's size (thickened, the
      x stood about half a pixel taller than its outline); PRO is a badge beside the x: the nav's mono in a thin outlined
      box, a little taller than the x and centred on it: an inline-block whose overflow makes its bottom edge its
@@ -143,7 +146,7 @@
             font: 500 max(8px, var(--wm) * .2) var(--mono); line-height: calc(var(--wm) * .4775 - 2px); letter-spacing: .22em;
             text-transform: uppercase; color: var(--dim); padding: 0 .45em 0 .67em; border: 1px solid var(--box); }
   .tag { font-family: var(--ui); font-size: 18px; line-height: 1.2; letter-spacing: normal; text-wrap: balance;
-         padding-top: 18px; border-top: 1px solid var(--rule);
+         padding-top: calc(var(--rule-gap) - .215em); border-top: 1px solid var(--rule);
          margin: 0 0 20px; color: var(--ink); font-weight: 400; display: flex; flex-direction: column; align-items: flex-start;
          gap: 20px; }
   .soon { font-size: 16px; color: var(--dim); margin: 0; display: none; }   /* the box under the line says it now */
@@ -199,7 +202,7 @@
     .kicker { font-size: 9px; }
     h1 { --wm: clamp(30px, min(13vw, calc(var(--col) / 5.6)), 64px); }   /* the wordmark and PRO's badge are under 5.5em with the ink */
     h1 { margin-bottom: 18px; }
-    .tag { font-size: 16px; }
+    .tag { font-size: 16px; padding-top: 18px; }
     .soon { font-size: min(16px, calc(var(--col) / 13.4)); }   /* 13.2em */
   }
   @media (max-width: 760px) and (max-height: 720px) {
