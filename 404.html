@@ -37,14 +37,15 @@
   .brand .wm { --wm: 30px; font-family: "Distortion", serif; font-size: var(--wm); letter-spacing: .01em; line-height: 1;
                white-space: nowrap; -webkit-text-stroke: .4px currentColor; -webkit-font-smoothing: antialiased; }
   /* PRO is a badge beside the x, as the hero's (which says how it is seated): the x's height and .02em more each way;
-     the word's .4px stroke grows the x by .2px each way, so the box is .4px taller again and set .2px lower */
+     the word's .4px stroke grows the x by .2px each way, so the box is .4px taller again and set .2px lower; its letters
+     stand as far from its sides as from its top and foot, as the hero's do */
   .brand .pro { display: inline-block; overflow: hidden; vertical-align: calc(var(--wm) * -.02 - .2px);
                 height: calc(var(--wm) * .4775 + .4px); font: 500 7px var(--mono); line-height: calc(var(--wm) * .4775 - 1.6px);
-                letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-left: 7.25px; padding: 0 3.5px 0 5px;
+                letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-left: 7.25px; padding: 0 2px 0 3.2px;
                 border: 1px solid var(--box); -webkit-text-stroke: 0; }
   @media (max-width: 420px) {
     .brand { gap: 9px; } .brand img { width: 26px; height: 26px; } .brand .wm { --wm: 22px; }
-    .brand .pro { font-size: 6px; margin-left: 5.5px; padding: 0 2.5px 0 4px; }
+    .brand .pro { font-size: 6px; margin-left: 5.5px; padding: 0 .75px 0 1.8px; }
   }
   @media (max-width: 359px) { .brand .pro { display: none; } }   /* the hero carries PRO */
   @media (max-width: 565px) { header .nav { gap: 18px; } }   /* three links beside the brand */
