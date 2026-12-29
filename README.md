@@ -25,7 +25,7 @@ at https://shadowbox.pro (the `CNAME` file). Plain HTML and CSS, no build step: 
   are and the drawers are the app's 16pt band on all four sides, between them and the window.
   The header carries the app's icon and "shadowbox" with the PRO badge (linking home; the badge steps aside under
   360px), then
-  Support (bgnoise.co's Contact, a fan of Instagram and the email, decoded by the page's script, a tap copying it; it drops
+  Support (it slides out the email, decoded by the page's script, a tap copying it; it drops
   below the header up to 764px wide) and Wiki.
 - `wiki/index.html`: the app's guide, built from the app repo with
   `python3 WikiSite/build_wiki.py --public --out ../shadowbox.pro/wiki/index.html`, then its footer link relabelled
