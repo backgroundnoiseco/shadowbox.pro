@@ -41,7 +41,7 @@
   a { color: var(--ink); }
   .band { width: 100%; background: #0a0a0a; }
 
-  /* header: the brand, then Wiki and Contact as bgnoise.co's */
+  /* header: the brand, then Wiki and Support as bgnoise.co's */
   header.band, footer.band { display: flex; justify-content: space-between; align-items: center; height: var(--bar);
                                flex: none; padding: 0 var(--pad); }
   /* the header's brand, as the first landing page's: the app's icon and the wordmark, home; "PRO" as the hero's */
@@ -60,12 +60,12 @@
     .brand .pro { font-size: 6px; margin-left: 5.5px; padding: 0 2.5px 0 4px; }
   }
   @media (max-width: 359px) { .brand .pro { display: none; } header .nav { gap: 20px; } }   /* the hero carries PRO; bgnoise.co's nav gap */
-  /* the header's links, as bgnoise.co's: Contact fans out Instagram and the email (a tap copies it), then Wiki */
+  /* the header's links, as bgnoise.co's: Support fans out Instagram and the email (a tap copies it), then Wiki */
   .nav { position: relative; display: flex; align-items: center; gap: 28px; font: 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase;
          color: var(--muted); }
   .nav > a { color: inherit; text-decoration: none; }
   .nav > a:hover, .nav > a:focus-visible { color: var(--ink); }
-  .p-contact { display: flex; align-items: center; }   /* the fan anchors to .nav, so it opens left of Contact */
+  .p-contact { display: flex; align-items: center; }   /* the fan anchors to .nav, so it opens left of Support */
   .contact-btn { font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; padding: 0;
                  cursor: pointer; }
   .contact-btn:hover, .p-contact[data-open="true"] .contact-btn { color: var(--ink); }
@@ -82,7 +82,7 @@
   .fan .email { font: inherit; color: inherit; letter-spacing: inherit; text-transform: none; background: none; border: 0; padding: 0; cursor: copy; }
   .fan .email[data-copied="true"] { color: var(--ink); cursor: default; }
   @media (prefers-reduced-motion: reduce) { .fan > * { transition-duration: .01ms; transition-delay: 0s; } }
-  /* up to 764px the sideways fan would run over the brand, so it drops under Contact, below the header (and a phone's
+  /* up to 764px the sideways fan would run over the brand, so it drops under Support, below the header (and a phone's
      top drawer) */
   @media (max-width: 764px) {
     .p-contact { position: relative; }
@@ -271,7 +271,7 @@
         </a>
         <button type="button" class="email" data-a="c3VwcG9ydA==" data-b="c2hhZG93Ym94LnBybw==" aria-live="polite"></button>
       </span>
-      <button type="button" class="contact-btn" aria-expanded="false">Contact</button>
+      <button type="button" class="contact-btn" aria-expanded="false">Support</button>
     </span>
     <a href="/wiki/">Wiki</a>
   </nav>
@@ -337,7 +337,7 @@
   <svg class="cbr" preserveAspectRatio="none"><line x1="100%" y1="100%" x2="0" y2="0" /></svg>
 </div>
 <script>
-/* bgnoise.co's contact: the address is decoded here (it is not in the page's text), Contact toggles the fan, a tap on
+/* bgnoise.co's contact: the address is decoded here (it is not in the page's text), Support toggles the fan, a tap on
    the address copies it (with fallbacks), Escape or a tap elsewhere closes the fan. */
 (function () {
   document.querySelectorAll('.email[data-a][data-b]').forEach(function (el) {
