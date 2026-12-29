@@ -121,7 +121,8 @@
   /* the type sizes are the placeholder's: kicker 11, wordmark 104, the line 18, Coming soon 16 */
   .kicker { font: 11px/1.55 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
   h1 { font-family: "Distortion", serif; font-weight: 400; font-size: clamp(54px, 8vw, 104px); line-height: .82;
-        letter-spacing: -.015em; margin: 0 0 calc(var(--rule-gap) - .1925em); white-space: nowrap; color: var(--ink); }
+        letter-spacing: -.015em; margin: 0 0 calc(var(--rule-gap) - .1925em) -.078125em; white-space: nowrap; color: var(--ink); }
+  /* the left margin: the 4 starts 80 of the font's 1024 units in, so it's drawn back to stand on the rule's end */
   .tag { font-family: var(--ui); font-size: 18px; line-height: 1.2; letter-spacing: normal; text-wrap: balance;
          padding-top: calc(var(--rule-gap) - .215em); border-top: 1px solid var(--rule);
          margin: 0 0 20px; color: var(--ink); font-weight: 400; }
