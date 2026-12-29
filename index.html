@@ -231,16 +231,15 @@
     .frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; justify-content: stretch; align-content: stretch; gap: clamp(16px, 3svh, 32px);
              padding: calc(var(--ring) * 1.2 + var(--dt)) calc(var(--gut) + var(--b)); }
     .stage { order: -1; justify-self: center; padding: 0; }   /* the turning phone above the words, */
-    .hero { align-self: end; }   /* which sit at the window's foot */
+    .hero { align-self: end; --rule-gap: 24px; }   /* which sit at the window's foot, the rule's two sides even here too */
     .device { --ph: clamp(150px, calc(89vh - 340px), 640px); }   /* fills the room above the words, ~30px clear through the turn */
-    .kicker { font-size: 9px; }
+    .kicker { font-size: 9px; margin-bottom: 11px; }   /* 18px clear over the wordmark, half the desktop's size */
     h1 { --wm: clamp(30px, min(13vw, calc(var(--col) / 5.6)), 64px); }   /* the wordmark and PRO's badge are under 5.5em with the ink */
-    h1 { margin-bottom: 18px; }
-    .tag { font-size: 16px; padding-top: 18px; }
+    .tag { font-size: 16px; }
     .soon { font-size: min(16px, calc(var(--col) / 13.4)); }   /* 13.2em */
   }
   @media (max-width: 760px) and (max-height: 720px) {
-    h1 { margin-bottom: 14px; } .tag { padding-top: 12px; margin-bottom: 14px; }
+    .hero { --rule-gap: 20px; }
   }
   @supports (height: 1svh) {
     @media (max-width: 760px) { .device { --ph: clamp(150px, calc(89svh - 340px), 640px); } }
