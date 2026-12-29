@@ -189,9 +189,10 @@
 
   /* THE STUDIO DRAWER: the bottom drawer, open. Background Noise Co.'s few facts slide up from the window's foot over the
      page, which dims and stays where it is; the footer's wordmark and its right end open and close it, as do Escape and a
-     tap on the page. /#studio arrives with it open (bgnoise.co can point there). Its colors are the site's greys only */
+     tap on the page. Its top edge is the window's line, and its rows are whole pixels tall so the line is as sharp.
+     /#studio arrives with it open (bgnoise.co can point there). Its colors are the site's greys only */
   .studio { position: absolute; z-index: 3; left: var(--b); right: var(--b); bottom: var(--dt); max-height: calc(100% - 2 * var(--dt));
-            overflow-y: auto; background: #131313; border-top: 1px solid #2a2a2a; padding: 46px clamp(28px, 4vw, 52px) 40px;
+            overflow-y: auto; background: #131313; border-top: 1px solid #1f1f1f; padding: 46px clamp(28px, 4vw, 52px) 40px;
             display: flex; align-items: flex-start; gap: clamp(40px, 6vw, 88px); outline: none;
             transform: translateY(calc(100% + var(--dt))); visibility: hidden;
             transition: transform .42s cubic-bezier(.2, .75, .2, 1), visibility 0s .42s; }
@@ -200,11 +201,12 @@
   .hero, .stage { transition: opacity .42s ease; }
   .frame[data-studio="open"] .hero, .frame[data-studio="open"] .stage { opacity: .28; }
   .studio h2 { flex: none; margin: 0; font: 400 clamp(46px, 4.6vw, 60px)/.82 "Distortion", serif; letter-spacing: -.015em; padding-right: .15em;
+               line-height: round(up, .82em, 1px);
                white-space: nowrap; color: var(--ink); -webkit-font-smoothing: antialiased; }
   .studio h2 span { display: block; color: var(--dim); } .studio h2 i { font-style: normal; color: var(--muted); }
   .studio dl { flex: 1; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
   .studio dt { font: 10px/1.6 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .studio dd { margin: 0; font-size: 16px; line-height: 1.4; color: var(--ink); text-wrap: balance; }
+  .studio dd { margin: 0; font-size: 16px; line-height: 22px; color: var(--ink); text-wrap: balance; }
   .studio dd a, .studio .email { color: var(--ink); text-decoration: none; transition: color .15s ease; }
   .studio dd a:hover, .studio .email:hover { color: var(--dim); }
   .studio .ig { display: inline-block; vertical-align: top; padding: 10px; margin: -9px -10px -10px -12px; }   /* the logo alone, with room for a thumb; its outline stands under the label */
@@ -221,7 +223,7 @@
     .studio { padding: 38px 20px 24px; gap: 22px; }
     .studio h2 { font-size: clamp(28px, calc((100vw - 72px) / 8.6), 46px); }
     .studio dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; } .studio .wide { grid-column: 1 / -1; }
-    .studio dd { font-size: clamp(13.5px, 4.3vw, 15px); }   /* the email fits half of a 320px phone */
+    .studio dd { font-size: clamp(13.5px, 4.3vw, 15px); line-height: 21px; }   /* the email fits half of a 320px phone */
   }
   @media (prefers-reduced-motion: reduce) { .studio, .hero, .stage { transition-duration: .01ms; transition-delay: 0s; } }
 
