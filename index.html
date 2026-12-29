@@ -188,7 +188,7 @@
   footer.band > :first-child { justify-self: start; } footer.band > :last-child { justify-self: end; }
 
   /* THE STUDIO DRAWER: the bottom drawer, open. Background Noise Co.'s few facts slide up from the window's foot over the
-     page, which dims and lifts a little; the footer's wordmark and its right end open and close it, as do Escape and a
+     page, which dims and stays where it is; the footer's wordmark and its right end open and close it, as do Escape and a
      tap on the page. /#studio arrives with it open (bgnoise.co can point there). Its colors are the site's greys only */
   .studio { position: absolute; z-index: 3; left: var(--b); right: var(--b); bottom: var(--dt); max-height: calc(100% - 2 * var(--dt));
             overflow-y: auto; background: #131313; border-top: 1px solid #2a2a2a; padding: 46px clamp(28px, 4vw, 52px) 40px;
@@ -197,8 +197,8 @@
             transition: transform .42s cubic-bezier(.2, .75, .2, 1), visibility 0s .42s; }
   .studio::before { content: ""; position: absolute; top: 13px; left: 50%; width: 44px; height: 3px; margin-left: -22px; background: #3a3a3a; }
   .frame[data-studio="open"] .studio { transform: none; visibility: visible; transition-delay: 0s; }
-  .hero, .stage { transition: opacity .42s ease, transform .42s cubic-bezier(.2, .75, .2, 1); }
-  .frame[data-studio="open"] .hero, .frame[data-studio="open"] .stage { opacity: .28; transform: translateY(-64px); }
+  .hero, .stage { transition: opacity .42s ease; }
+  .frame[data-studio="open"] .hero, .frame[data-studio="open"] .stage { opacity: .28; }
   .studio h2 { flex: none; margin: 0; font: 400 clamp(46px, 4.6vw, 60px)/.82 "Distortion", serif; letter-spacing: -.015em; padding-right: .15em;
                white-space: nowrap; color: var(--ink); -webkit-font-smoothing: antialiased; }
   .studio h2 span { display: block; color: var(--dim); } .studio h2 i { font-style: normal; color: var(--muted); }
@@ -223,7 +223,6 @@
     .studio dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; } .studio .wide { grid-column: 1 / -1; }
     .studio dd { font-size: clamp(13.5px, 4.3vw, 15px); }   /* the email fits half of a 320px phone */
   }
-  @media (max-width: 760px) { .frame[data-studio="open"] .hero, .frame[data-studio="open"] .stage { transform: none; } }
   @media (prefers-reduced-motion: reduce) { .studio, .hero, .stage { transition-duration: .01ms; transition-delay: 0s; } }
 
   /* narrow screens: the phone over the words, finer rings */
